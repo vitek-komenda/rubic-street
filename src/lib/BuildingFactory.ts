@@ -2,53 +2,54 @@ import * as THREE from "three";
 import { buildMirrorCubeGeometry } from "./MirrorCubeGeometry";
 import type { BuildingOptions } from "@/types";
 
-/** Total bounding box side length for buildings in world units. */
-const TOTAL_SIZE = 4;
-
-/** Unsolved building color: mid-gray */
-const COLOR_UNSOLVED = 0x888888;
-/** Solved building color: light gray */
-const COLOR_SOLVED = 0xcccccc;
+/** Total bounding box side length for buildings in world units (8 floors × 3m = 24m). */
+const TOTAL_SIZE = 24;
 
 /**
- * Lerp a single 8-bit color channel from unsolved to solved by t.
+ * Near-black material for the piece body (the dark plastic underneath the stickers).
+ * MeshBasicMaterial ensures constant dark appearance regardless of lighting.
  */
-function lerpChannel(from: number, to: number, t: number): number {
-  return Math.round(from + (to - from) * t);
+function createBodyMaterial(): THREE.MeshBasicMaterial {
+  return new THREE.MeshBasicMaterial({
+    color: 0x1a1a1a,  // near-black, unaffected by lighting
+  });
 }
 
 /**
- * Compute the interpolated grayscale hex color string for a given solveProgress.
- * At t=0: #888888 (mid-gray, unsolved)
- * At t=1: #CCCCCC (light gray, solved)
+ * Mirror/chrome material for the sticker faces.
+ * High metalness, low roughness — the reflective mirror surface.
  */
-function computeMaterialColor(solveProgress: number): number {
-  const fromR = (COLOR_UNSOLVED >> 16) & 0xff;
-  const fromG = (COLOR_UNSOLVED >> 8) & 0xff;
-  const fromB = COLOR_UNSOLVED & 0xff;
-
-  const toR = (COLOR_SOLVED >> 16) & 0xff;
-  const toG = (COLOR_SOLVED >> 8) & 0xff;
-  const toB = COLOR_SOLVED & 0xff;
-
-  const r = lerpChannel(fromR, toR, solveProgress);
-  const g = lerpChannel(fromG, toG, solveProgress);
-  const b = lerpChannel(fromB, toB, solveProgress);
-
-  return (r << 16) | (g << 8) | b;
+function createStickerMaterial(): THREE.MeshPhysicalMaterial {
+  return new THREE.MeshPhysicalMaterial({
+    color: 0xcccccc,
+    metalness: 0.95,
+    roughness: 0.05,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.03,
+    reflectivity: 1.0,
+    envMapIntensity: 1.2,
+  });
 }
 
 /**
- * Create a single building mesh at the given solve progress.
- * The geometry is a merged mirror cube; the material is a grayscale
- * MeshLambertMaterial interpolated between #888888 (unsolved) and #CCCCCC (solved).
+ * Create a single building as a Group containing two meshes:
+ * 1. The dark body (sharp-edged cuboids — the plastic underneath)
+ * 2. The reflective stickers (rounded-rectangle faces on each piece)
  */
-export function createBuilding(options: BuildingOptions): THREE.Mesh {
-  const { solveProgress } = options;
+export function createBuilding(options: BuildingOptions): THREE.Group {
+  const { scrambleMoves } = options;
 
-  const geometry = buildMirrorCubeGeometry({ solveProgress, totalSize: TOTAL_SIZE });
-  const colorHex = computeMaterialColor(solveProgress);
-  const material = new THREE.MeshLambertMaterial({ color: colorHex });
+  const { bodyGeometry, stickerGeometry } = buildMirrorCubeGeometry({
+    scrambleMoves,
+    totalSize: TOTAL_SIZE,
+  });
 
-  return new THREE.Mesh(geometry, material);
+  const bodyMesh = new THREE.Mesh(bodyGeometry, createBodyMaterial());
+  const stickerMesh = new THREE.Mesh(stickerGeometry, createStickerMaterial());
+
+  const group = new THREE.Group();
+  group.add(bodyMesh);
+  group.add(stickerMesh);
+
+  return group;
 }

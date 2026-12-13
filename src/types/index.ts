@@ -19,9 +19,11 @@ export interface SliderConfig {
 export interface ControlsPanelProps {
   /** Street position along the path: 0.0 (downhill) – 1.0 (uphill) */
   onStreetPositionChange: (value: number) => void;
-  /** Camera horizontal rotation: 0° – 360° */
+  /** Camera height above road: 1.7m – 400m */
+  onCameraHeightChange: (value: number) => void;
+  /** Camera horizontal rotation: -180° – +180° */
   onCameraHRotationChange: (value: number) => void;
-  /** Camera vertical tilt: −20° – +60° */
+  /** Camera vertical tilt: −90° – +60° */
   onCameraVTiltChange: (value: number) => void;
   /** Sun azimuth (horizontal angle): 0° – 360° */
   onSunAzimuthChange: (value: number) => void;
@@ -43,8 +45,8 @@ export interface SceneManagerOptions {
  * Configuration for generating a mirror cube geometry.
  */
 export interface MirrorCubeConfig {
-  /** Solve progress from 0.0 (fully unsolved) to 1.0 (fully solved). */
-  solveProgress: number;
+  /** Number of scramble moves to apply. 0 = fully solved. */
+  scrambleMoves: number;
   /** Overall bounding box side length in world units. */
   totalSize: number;
 }
@@ -53,11 +55,11 @@ export interface MirrorCubeConfig {
  * Options for creating a single building mesh.
  */
 export interface BuildingOptions {
-  /** Solve progress from 0.0 (fully unsolved) to 1.0 (fully solved). */
-  solveProgress: number;
+  /** Number of scramble moves to apply. 0 = fully solved. */
+  scrambleMoves: number;
   /** Which side of the street the building is on. */
   side: "left" | "right";
-  /** Building index: 0 = downhill end, 5 = uphill end. */
+  /** Building index along the street. */
   index: number;
 }
 

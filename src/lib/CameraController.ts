@@ -16,6 +16,7 @@ export class CameraController {
   private _t: number = 0;
   private _hDeg: number = 0;
   private _vDeg: number = 10;
+  private _height: number = 1.7;
 
   constructor(camera: THREE.PerspectiveCamera, streetPath: THREE.CatmullRomCurve3) {
     this._camera = camera;
@@ -29,26 +30,40 @@ export class CameraController {
    */
   setStreetPosition(t: number): void {
     this._t = Math.max(0, Math.min(1, t));
-    const pos = this._streetPath.getPoint(this._t);
-    this._camera.position.copy(pos);
+    const pos = this._streetPath.getPointAt(this._t);
+    // Place camera at configured height above the road surface
+    this._camera.position.set(pos.x, pos.y + this._height, pos.z);
+    this._updateOrientation();
+  }
+
+  /**
+   * Set the camera height above the road surface.
+   * Clamped to [1.7, 400].
+   */
+  setCameraHeight(height: number): void {
+    this._height = Math.max(1.7, Math.min(400, height));
+    // Re-apply position with new height
+    const pos = this._streetPath.getPointAt(this._t);
+    this._camera.position.set(pos.x, pos.y + this._height, pos.z);
     this._updateOrientation();
   }
 
   /**
    * Set the horizontal (yaw) rotation offset in degrees.
-   * Stored as deg % 360 to keep it in [0, 360).
+   * Accepts any value; 0 = looking forward along the street tangent.
    */
   setHRotation(deg: number): void {
-    this._hDeg = deg % 360;
+    // Normalize to (-360, 360) but allow negative values for left turns
+    this._hDeg = ((deg % 360) + 360) % 360;
     this._updateOrientation();
   }
 
   /**
    * Set the vertical (pitch) tilt in degrees.
-   * Clamped to [-20, 60].
+   * Clamped to [-90, 60].
    */
   setVTilt(deg: number): void {
-    this._vDeg = Math.max(-20, Math.min(60, deg));
+    this._vDeg = Math.max(-90, Math.min(60, deg));
     this._updateOrientation();
   }
 
@@ -62,7 +77,7 @@ export class CameraController {
    */
   private _updateOrientation(): void {
     // Base forward: street tangent at current t
-    const tangent = this._streetPath.getTangent(this._t).normalize();
+    const tangent = this._streetPath.getTangentAt(this._t).normalize();
 
     // Apply yaw around world Y axis
     const yawQuat = new THREE.Quaternion();

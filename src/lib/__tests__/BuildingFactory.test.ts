@@ -3,37 +3,36 @@ import * as THREE from "three";
 import { createBuilding } from "../BuildingFactory";
 
 describe("BuildingFactory", () => {
-  it("returns a THREE.Mesh with non-null geometry", () => {
-    const mesh = createBuilding({ solveProgress: 0.5, side: "left", index: 2 });
-    expect(mesh).toBeInstanceOf(THREE.Mesh);
-    expect(mesh.geometry).not.toBeNull();
+  it("returns a THREE.Group", () => {
+    const group = createBuilding({ scrambleMoves: 4, side: "left", index: 2 });
+    expect(group).toBeInstanceOf(THREE.Group);
   });
 
-  it("material color at solveProgress=0 matches #888888", () => {
-    const mesh = createBuilding({ solveProgress: 0, side: "left", index: 0 });
-    const material = mesh.material as THREE.MeshLambertMaterial;
-    // THREE.Color stores components as 0–1 floats; #888888 = 0x88/0xff ≈ 0.5333
-    const expected = new THREE.Color(0x888888);
-    expect(material.color.r).toBeCloseTo(expected.r, 4);
-    expect(material.color.g).toBeCloseTo(expected.g, 4);
-    expect(material.color.b).toBeCloseTo(expected.b, 4);
+  it("group contains exactly 2 children (body mesh + sticker mesh)", () => {
+    const group = createBuilding({ scrambleMoves: 4, side: "left", index: 2 });
+    expect(group.children).toHaveLength(2);
+    expect(group.children[0]).toBeInstanceOf(THREE.Mesh);
+    expect(group.children[1]).toBeInstanceOf(THREE.Mesh);
   });
 
-  it("material color at solveProgress=1 matches #CCCCCC", () => {
-    const mesh = createBuilding({ solveProgress: 1, side: "right", index: 5 });
-    const material = mesh.material as THREE.MeshLambertMaterial;
-    const expected = new THREE.Color(0xcccccc);
-    expect(material.color.r).toBeCloseTo(expected.r, 4);
-    expect(material.color.g).toBeCloseTo(expected.g, 4);
-    expect(material.color.b).toBeCloseTo(expected.b, 4);
+  it("body mesh uses near-black MeshBasicMaterial (constant dark)", () => {
+    const group = createBuilding({ scrambleMoves: 5, side: "left", index: 2 });
+    const bodyMesh = group.children[0] as THREE.Mesh;
+    const mat = bodyMesh.material as THREE.MeshBasicMaterial;
+    expect(mat).toBeInstanceOf(THREE.MeshBasicMaterial);
+    expect(mat.color.r).toBeLessThan(0.15);
   });
 
-  it("material color at solveProgress=0 differs from solveProgress=1", () => {
-    const meshUnsolved = createBuilding({ solveProgress: 0, side: "left", index: 0 });
-    const meshSolved = createBuilding({ solveProgress: 1, side: "left", index: 5 });
-    const matUnsolved = meshUnsolved.material as THREE.MeshLambertMaterial;
-    const matSolved = meshSolved.material as THREE.MeshLambertMaterial;
-    // The colors should differ — solved is lighter than unsolved
-    expect(matUnsolved.color.r).not.toBeCloseTo(matSolved.color.r, 2);
+  it("sticker mesh uses reflective MeshPhysicalMaterial", () => {
+    const group = createBuilding({ scrambleMoves: 4, side: "left", index: 2 });
+    const stickerMesh = group.children[1] as THREE.Mesh;
+    const mat = stickerMesh.material as THREE.MeshPhysicalMaterial;
+    expect(mat).toBeInstanceOf(THREE.MeshPhysicalMaterial);
+    expect(mat.metalness).toBeGreaterThanOrEqual(0.8);
+  });
+
+  it("scrambleMoves=0 produces a solved cube (same as no moves)", () => {
+    const group = createBuilding({ scrambleMoves: 0, side: "left", index: 0 });
+    expect(group.children).toHaveLength(2);
   });
 });

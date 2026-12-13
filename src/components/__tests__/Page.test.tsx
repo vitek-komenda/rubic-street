@@ -77,7 +77,7 @@ describe('Page assembly smoke tests', () => {
   it('IntroSection title is present', () => {
     render(<Page />);
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe("Rubic's Street Idea");
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe("Rubic's Street Idea [WIP!]");
   });
 
   it('SceneSection is present in the page', () => {

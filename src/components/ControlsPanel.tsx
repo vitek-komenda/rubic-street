@@ -35,6 +35,7 @@ function SliderRow({ id, label, min, max, step, defaultValue, onChange }: Slider
 
 export function ControlsPanel({
   onStreetPositionChange,
+  onCameraHeightChange,
   onCameraHRotationChange,
   onCameraVTiltChange,
   onSunAzimuthChange,
@@ -52,10 +53,19 @@ export function ControlsPanel({
         onChange={onStreetPositionChange}
       />
       <SliderRow
+        id="camera-height"
+        label="Camera Height"
+        min={1.7}
+        max={400}
+        step={0.5}
+        defaultValue={1.7}
+        onChange={onCameraHeightChange}
+      />
+      <SliderRow
         id="camera-h-rotation"
         label="Camera H Rotation"
-        min={0}
-        max={360}
+        min={-180}
+        max={180}
         step={1}
         defaultValue={0}
         onChange={onCameraHRotationChange}
@@ -63,7 +73,7 @@ export function ControlsPanel({
       <SliderRow
         id="camera-v-tilt"
         label="Camera V Tilt"
-        min={-20}
+        min={-90}
         max={60}
         step={1}
         defaultValue={10}

@@ -25,19 +25,43 @@ export class ThreeSceneManager {
     this._renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     this._renderer.setPixelRatio(window.devicePixelRatio);
     this._renderer.setClearColor("#E8E8E8");
+    this._renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this._renderer.toneMappingExposure = 1.0;
 
     // --- Camera ---
     const aspect = canvas.clientWidth / canvas.clientHeight || 1;
-    this._camera = new THREE.PerspectiveCamera(60, aspect, 0.1, 1000);
+    this._camera = new THREE.PerspectiveCamera(60, aspect, 0.1, 2000);
 
     // --- Scene ---
     this._scene = new THREE.Scene();
 
     // --- Build scene objects ---
-    const { roadMesh, buildingGroupLeft, buildingGroupRight } = buildScene();
+    const { roadMesh, buildingGroupLeft, buildingGroupRight, roadMarkings, streetFurniture, terrainPlatforms } = buildScene();
     this._scene.add(roadMesh);
     this._scene.add(buildingGroupLeft);
     this._scene.add(buildingGroupRight);
+    this._scene.add(roadMarkings);
+    this._scene.add(streetFurniture);
+    this._scene.add(terrainPlatforms);
+
+    // --- Environment map for mirror reflections ---
+    // Generate a simple grayscale gradient environment for the chrome material
+    // to reflect. This keeps the e-ink aesthetic while giving the mirror
+    // surfaces something to reflect.
+    if (typeof this._renderer.compile === "function") {
+      const pmremGenerator = new THREE.PMREMGenerator(this._renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0xd0d0d0);
+      const envLight1 = new THREE.DirectionalLight(0xffffff, 2);
+      envLight1.position.set(1, 1, 1);
+      envScene.add(envLight1);
+      const envLight2 = new THREE.DirectionalLight(0x888888, 1);
+      envLight2.position.set(-1, -0.5, -1);
+      envScene.add(envLight2);
+      const envTexture = pmremGenerator.fromScene(envScene).texture;
+      this._scene.environment = envTexture;
+      pmremGenerator.dispose();
+    }
 
     // --- Lighting ---
     this._lightingManager = new LightingManager(this._scene);
@@ -80,6 +104,10 @@ export class ThreeSceneManager {
 
   setCameraVTilt(deg: number): void {
     this._cameraController.setVTilt(deg);
+  }
+
+  setCameraHeight(h: number): void {
+    this._cameraController.setCameraHeight(h);
   }
 
   setSunAzimuth(deg: number): void {

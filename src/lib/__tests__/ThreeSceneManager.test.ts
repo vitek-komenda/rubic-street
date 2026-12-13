@@ -80,18 +80,35 @@ describe("ThreeSceneManager", () => {
     expect(manager.camera.fov).toBeLessThanOrEqual(75);
   });
 
-  it("scene contains exactly 12 building meshes after initialization", () => {
-    let buildingMeshCount = 0;
-    manager.scene.children.forEach((child) => {
-      if (child instanceof THREE.Group) {
-        child.traverse((obj) => {
-          if (obj instanceof THREE.Mesh) {
-            buildingMeshCount++;
+  it("scene contains exactly 12 buildings (groups with body+sticker)", () => {
+    let buildingCount = 0;
+    manager.scene.traverse((obj) => {
+      if (obj instanceof THREE.Group && obj.children.length === 2) {
+        const child0 = obj.children[0];
+        const child1 = obj.children[1];
+        if (child0 instanceof THREE.Mesh && child1 instanceof THREE.Mesh) {
+          if (child0.material instanceof THREE.MeshBasicMaterial &&
+              child1.material instanceof THREE.MeshPhysicalMaterial) {
+            buildingCount++;
           }
-        });
+        }
       }
     });
-    expect(buildingMeshCount).toBe(12);
+    expect(buildingCount).toBe(12);
+  });
+
+  it("scene contains street furniture, road markings, and terrain", () => {
+    let hasRoadMarkings = false;
+    let hasStreetFurniture = false;
+    let hasTerrain = false;
+    manager.scene.traverse((obj) => {
+      if (obj.name === "RoadMarkings") hasRoadMarkings = true;
+      if (obj.name === "StreetFurniture") hasStreetFurniture = true;
+      if (obj.name === "TerrainPlatforms") hasTerrain = true;
+    });
+    expect(hasRoadMarkings).toBe(true);
+    expect(hasStreetFurniture).toBe(true);
+    expect(hasTerrain).toBe(true);
   });
 
   it("scene contains AmbientLight", () => {

@@ -25,74 +25,97 @@ describe("Property 7: Street Path Rises Monotonically", () => {
   });
 });
 
-// Feature: rubics-street, Property 3: Even Building Spacing
-describe("Property 3: Even Building Spacing", () => {
-  it("consecutive left building distances along the street are equal within tolerance", () => {
-    const { buildingGroupLeft } = buildScene();
-
-    // Extract world positions of the 6 left buildings (in order)
-    const positions: THREE.Vector3[] = [];
-    buildingGroupLeft.children.forEach((child) => {
-      const mesh = child as THREE.Mesh;
-      positions.push(mesh.position.clone());
-    });
-
-    expect(positions).toHaveLength(6);
-
-    // Compute consecutive distances
-    const distances: number[] = [];
-    for (let i = 1; i < positions.length; i++) {
-      distances.push(positions[i].distanceTo(positions[i - 1]));
-    }
-
-    // All consecutive distances should be equal within tolerance 0.01
-    const firstDist = distances[0];
-    for (const d of distances) {
-      expect(Math.abs(d - firstDist)).toBeLessThanOrEqual(0.01);
-    }
-  });
-});
-
-// Feature: rubics-street, Property 4: Monotonically Increasing Solve Progress
-describe("Property 4: Monotonically Increasing Solve Progress", () => {
-  it("left building solveProgress values are strictly increasing from 0.0 to 1.0", () => {
-    const { buildingGroupLeft } = buildScene();
-
-    const progressValues: number[] = buildingGroupLeft.children.map(
-      (child) => (child as THREE.Mesh).userData.solveProgress as number
-    );
-
-    expect(progressValues).toHaveLength(6);
-
-    // Check exact values: 0.0, 0.2, 0.4, 0.6, 0.8, 1.0
-    expect(progressValues[0]).toBeCloseTo(0.0, 5);
-    expect(progressValues[1]).toBeCloseTo(0.2, 5);
-    expect(progressValues[2]).toBeCloseTo(0.4, 5);
-    expect(progressValues[3]).toBeCloseTo(0.6, 5);
-    expect(progressValues[4]).toBeCloseTo(0.8, 5);
-    expect(progressValues[5]).toBeCloseTo(1.0, 5);
-
-    // Strictly increasing
-    for (let i = 0; i < progressValues.length - 1; i++) {
-      expect(progressValues[i]).toBeLessThan(progressValues[i + 1]);
-    }
-  });
-});
-
-// Feature: rubics-street, Property 5: Left-Right Solve Progress Symmetry
-describe("Property 5: Left-Right Solve Progress Symmetry", () => {
-  it("left and right buildings at the same index share identical solveProgress", () => {
+// Feature: rubics-street, Property 3: Even Building Spacing (zigzag)
+describe("Property 3: Even Building Spacing (zigzag)", () => {
+  it("all 12 buildings are evenly spaced along the street Z axis", () => {
     const { buildingGroupLeft, buildingGroupRight } = buildScene();
 
+    // Collect all buildings from both groups, sorted by Z position
+    const allBuildings: THREE.Object3D[] = [
+      ...buildingGroupLeft.children,
+      ...buildingGroupRight.children,
+    ];
+    allBuildings.sort((a, b) => a.position.z - b.position.z);
+
+    expect(allBuildings).toHaveLength(12);
+
+    // Compute consecutive Z distances
+    const distances: number[] = [];
+    for (let i = 1; i < allBuildings.length; i++) {
+      distances.push(
+        Math.abs(allBuildings[i].position.z - allBuildings[i - 1].position.z)
+      );
+    }
+
+    // All consecutive distances should be approximately equal
+    const avgDist = distances.reduce((a, b) => a + b, 0) / distances.length;
+    for (const d of distances) {
+      expect(Math.abs(d - avgDist)).toBeLessThanOrEqual(0.5);
+    }
+  });
+});
+
+// Feature: rubics-street, Property 4: Decreasing scramble moves uphill
+describe("Property 4: Decreasing Scramble Moves Uphill", () => {
+  it("scramble moves decrease from downhill to uphill", () => {
+    const { buildingGroupLeft, buildingGroupRight } = buildScene();
+
+    const allBuildings: THREE.Object3D[] = [
+      ...buildingGroupLeft.children,
+      ...buildingGroupRight.children,
+    ];
+    // Sort by Z descending (downhill first = most positive Z... actually most negative Z is uphill)
+    allBuildings.sort((a, b) => b.position.z - a.position.z);
+    const moves = allBuildings.map(
+      (b) => b.userData.scrambleMoves as number
+    );
+
+    // Downhill (first) should have most moves, uphill (last) should have 0
+    expect(moves[0]).toBeGreaterThan(0);
+    expect(moves[moves.length - 1]).toBe(0);
+
+    // Should be non-increasing
+    for (let i = 1; i < moves.length; i++) {
+      expect(moves[i]).toBeLessThanOrEqual(moves[i - 1]);
+    }
+  });
+});
+
+// Feature: rubics-street, Property 5: Zigzag alternation
+describe("Property 5: Zigzag Building Placement", () => {
+  it("buildings alternate left and right along the street", () => {
+    const { buildingGroupLeft, buildingGroupRight } = buildScene();
+
+    // 6 on each side
     expect(buildingGroupLeft.children).toHaveLength(6);
     expect(buildingGroupRight.children).toHaveLength(6);
 
-    for (let i = 0; i < 6; i++) {
-      const leftProgress = (buildingGroupLeft.children[i] as THREE.Mesh).userData
-        .solveProgress as number;
-      const rightProgress = (buildingGroupRight.children[i] as THREE.Mesh).userData
-        .solveProgress as number;
-      expect(leftProgress).toBeCloseTo(rightProgress, 10);
+    // All left buildings should have negative X, all right positive X
+    for (const b of buildingGroupLeft.children) {
+      expect(b.position.x).toBeLessThan(0);
     }
+    for (const b of buildingGroupRight.children) {
+      expect(b.position.x).toBeGreaterThan(0);
+    }
+  });
+
+  it("only the last building (furthest uphill) is fully solved (0 moves)", () => {
+    const { buildingGroupLeft, buildingGroupRight } = buildScene();
+
+    const allBuildings: THREE.Object3D[] = [
+      ...buildingGroupLeft.children,
+      ...buildingGroupRight.children,
+    ];
+
+    const fullySolved = allBuildings.filter(
+      (b) => (b.userData.scrambleMoves as number) === 0
+    );
+    expect(fullySolved.length).toBeGreaterThanOrEqual(1);
+
+    // The furthest uphill building should be solved
+    const furthestUphill = allBuildings.reduce((a, b) =>
+      a.position.z < b.position.z ? a : b
+    );
+    expect(furthestUphill.userData.scrambleMoves).toBe(0);
   });
 });

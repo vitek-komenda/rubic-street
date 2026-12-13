@@ -12,6 +12,7 @@ import type { ControlsPanelProps } from '../../types';
 function makeProps(overrides: Partial<ControlsPanelProps> = {}): ControlsPanelProps {
   return {
     onStreetPositionChange: vi.fn(),
+    onCameraHeightChange: vi.fn(),
     onCameraHRotationChange: vi.fn(),
     onCameraVTiltChange: vi.fn(),
     onSunAzimuthChange: vi.fn(),
@@ -21,10 +22,10 @@ function makeProps(overrides: Partial<ControlsPanelProps> = {}): ControlsPanelPr
 }
 
 describe('ControlsPanel', () => {
-  it('renders exactly 5 slider inputs', () => {
+  it('renders exactly 6 slider inputs', () => {
     render(<ControlsPanel {...makeProps()} />);
     const sliders = screen.getAllByRole('slider');
-    expect(sliders).toHaveLength(5);
+    expect(sliders).toHaveLength(6);
   });
 
   it('each slider has an adjacent label element', () => {

@@ -76,6 +76,7 @@ export function StreetScene() {
       />
       <ControlsPanel
         onStreetPositionChange={(v) => sceneManagerRef.current?.setStreetPosition(v)}
+        onCameraHeightChange={(v) => sceneManagerRef.current?.setCameraHeight(v)}
         onCameraHRotationChange={(v) => sceneManagerRef.current?.setCameraHRotation(v)}
         onCameraVTiltChange={(v) => sceneManagerRef.current?.setCameraVTilt(v)}
         onSunAzimuthChange={(v) => sceneManagerRef.current?.setSunAzimuth(v)}

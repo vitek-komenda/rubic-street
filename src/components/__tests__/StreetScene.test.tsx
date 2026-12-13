@@ -48,9 +48,9 @@ describe('StreetScene', () => {
     await act(async () => {
       render(<StreetScene />);
     });
-    // ControlsPanel renders 5 sliders
+    // ControlsPanel renders 6 sliders (including Camera Height)
     const sliders = screen.getAllByRole('slider');
-    expect(sliders).toHaveLength(5);
+    expect(sliders).toHaveLength(6);
   });
 
   it('renders fallback message when webGLError is set', async () => {

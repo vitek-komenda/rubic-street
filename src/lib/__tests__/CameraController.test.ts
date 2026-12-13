@@ -27,9 +27,10 @@ describe("CameraController — Property 8: Camera Position Follows Street Path",
    * Validates: Requirements 9.4
    *
    * For any t in [0, 1], after setStreetPosition(t), the camera world position
-   * shall equal streetPath.getPoint(t) within floating-point tolerance.
+   * shall equal streetPath.getPoint(t) + eye height offset within floating-point tolerance.
    */
-  it("camera position equals streetPath.getPoint(t) for any t in [0,1]", () => {
+  it("camera position equals streetPath.getPointAt(t) + eye height for any t in [0,1]", () => {
+    const EYE_HEIGHT = 1.7;
     fc.assert(
       fc.property(
         fc.float({ min: 0, max: 1, noNaN: true }),
@@ -40,9 +41,9 @@ describe("CameraController — Property 8: Camera Position Follows Street Path",
 
           controller.setStreetPosition(t);
 
-          const expected = path.getPoint(t);
+          const expected = path.getPointAt(t);
           expect(camera.position.x).toBeCloseTo(expected.x, 5);
-          expect(camera.position.y).toBeCloseTo(expected.y, 5);
+          expect(camera.position.y).toBeCloseTo(expected.y + EYE_HEIGHT, 5);
           expect(camera.position.z).toBeCloseTo(expected.z, 5);
         }
       ),
@@ -51,24 +52,26 @@ describe("CameraController — Property 8: Camera Position Follows Street Path",
   });
 
   it("clamps t below 0 to 0", () => {
+    const EYE_HEIGHT = 1.7;
     const camera = makeCamera();
     const path = makeStreetPath();
     const controller = new CameraController(camera, path);
     controller.setStreetPosition(-0.5);
-    const expected = path.getPoint(0);
+    const expected = path.getPointAt(0);
     expect(camera.position.x).toBeCloseTo(expected.x, 5);
-    expect(camera.position.y).toBeCloseTo(expected.y, 5);
+    expect(camera.position.y).toBeCloseTo(expected.y + EYE_HEIGHT, 5);
     expect(camera.position.z).toBeCloseTo(expected.z, 5);
   });
 
   it("clamps t above 1 to 1", () => {
+    const EYE_HEIGHT = 1.7;
     const camera = makeCamera();
     const path = makeStreetPath();
     const controller = new CameraController(camera, path);
     controller.setStreetPosition(1.5);
-    const expected = path.getPoint(1);
+    const expected = path.getPointAt(1);
     expect(camera.position.x).toBeCloseTo(expected.x, 5);
-    expect(camera.position.y).toBeCloseTo(expected.y, 5);
+    expect(camera.position.y).toBeCloseTo(expected.y + EYE_HEIGHT, 5);
     expect(camera.position.z).toBeCloseTo(expected.z, 5);
   });
 });
@@ -84,7 +87,7 @@ describe("CameraController — Property 9: Camera Orientation Matches Slider Val
   it("camera look direction matches yaw and pitch from street tangent", () => {
     fc.assert(
       fc.property(
-        fc.float({ min: 0, max: 360, noNaN: true }),
+        fc.float({ min: -180, max: 180, noNaN: true }),
         fc.float({ min: -20, max: 60, noNaN: true }),
         (h, v) => {
           const camera = makeCamera();
@@ -124,12 +127,12 @@ describe("CameraController — Property 9: Camera Orientation Matches Slider Val
     );
   });
 
-  it("vTilt is clamped to [-20, 60]", () => {
+  it("vTilt is clamped to [-90, 60]", () => {
     const camera = makeCamera();
     const path = makeStreetPath();
     const controller = new CameraController(camera, path);
     controller.setVTilt(-90);
-    expect(controller.vDeg).toBe(-20);
+    expect(controller.vDeg).toBe(-90);
     controller.setVTilt(90);
     expect(controller.vDeg).toBe(60);
   });

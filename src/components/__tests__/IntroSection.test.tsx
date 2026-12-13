@@ -12,7 +12,7 @@ describe('IntroSection', () => {
   it('renders the title "Rubic\'s Street Idea"', () => {
     render(<IntroSection />);
     const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading.textContent).toBe("Rubic's Street Idea");
+    expect(heading.textContent).toBe("Rubic's Street Idea [WIP!]");
   });
 
   it('title uses Caveat font via .title class', () => {

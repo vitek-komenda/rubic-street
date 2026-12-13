@@ -75,7 +75,7 @@ export function IntroSection() {
         </div>
       ) : (
         <img
-          src="/sketch-placeholder.png"
+          src="/sketch.jpg"
           alt="A paper sketch drawing of the Rubic's Street concept"
           onError={() => setImgError(true)}
           style={{

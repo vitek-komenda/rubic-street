@@ -6,9 +6,20 @@ import {
   buildSnakeFountain,
   selectBenchTypeForGap,
   BENCH_TYPE_COUNT,
-  LIGHT_POLE_CUBES,
-  LIGHT_HOOK_CUBES,
+  LAMP_POLE_PIECES,
+  LAMP_HOOK_PIECES,
 } from "../StreetFurniture";
+import { lampSpec } from "../SnakeConfigs";
+import type { SnakePiece } from "../SnakeEngine";
+
+/** Finds the snake mesh group (the descendant carrying userData.pieces). */
+function findSnake(obj: THREE.Object3D): THREE.Object3D | undefined {
+  let found: THREE.Object3D | undefined;
+  obj.traverse((o) => {
+    if (!found && o.userData && o.userData.pieces) found = o;
+  });
+  return found;
+}
 
 // Feature: rubics-street, Property: All seven bench types constructible and used
 // Feature: rubics-street, Property: Street light is ~8-9m tall with a 2-prism horizontal hook
@@ -66,21 +77,30 @@ describe("Property: All seven bench types constructible and used", () => {
         expect(bench).toBeInstanceOf(THREE.Group);
         expect(bench.children.length).toBeGreaterThan(0);
 
-        // Named SnakeBench_<A..G>.
         expect(bench.name).toMatch(/^SnakeBench_[A-G]$/);
 
-        // Realistic proportions: seat ≈ 0.45m; backrest/trough types reach
-        // ~0.9–1.35m. Overall height stays well under 1.5m and grounded at y≈0.
         const box = new THREE.Box3().setFromObject(bench);
-        const size = new THREE.Vector3();
-        box.getSize(size);
-        expect(size.y).toBeGreaterThan(0.4); // at least one module tall
-        expect(size.y).toBeLessThanOrEqual(1.5);
-        expect(box.min.y).toBeGreaterThanOrEqual(-1e-6); // rests on the ground
-
-        // Longest horizontal axis runs along Z (parallel to the street).
+        const size = box.getSize(new THREE.Vector3());
+        expect(box.min.y).toBeCloseTo(0, 3); // grounded
+        expect(size.y).toBeGreaterThanOrEqual(0.3);
+        expect(size.y).toBeLessThanOrEqual(1.0);
+        // Longest horizontal extent runs along Z.
         expect(size.z).toBeGreaterThanOrEqual(size.x - 1e-6);
+
+        const snake = findSnake(bench);
+        expect(snake).toBeDefined();
+        expect(
+          (snake!.userData.pieces as SnakePiece[]).length
+        ).toBeLessThanOrEqual(24);
       })
+    );
+  });
+
+  it("the seven types have seven distinct names A-G", () => {
+    const names = new Set([0, 1, 2, 3, 4, 5, 6].map((i) => buildSnakeBench(i).name));
+    expect(names.size).toBe(7);
+    expect([...names].sort()).toEqual(
+      ["A", "B", "C", "D", "E", "F", "G"].map((c) => `SnakeBench_${c}`)
     );
   });
 
@@ -130,95 +150,34 @@ describe("Property: All seven bench types constructible and used", () => {
  * Validates: Requirements 10.2, 10.4, 10.7, 10.9, 10.11
  */
 describe("Property: Street light is ~8-9m tall with a 2-prism horizontal hook", () => {
-  it("uses an honest 0.45m prism chain (~18-20 prisms, 2-prism hook)", () => {
-    // Built on the TRUE 0.45m module with NO group scaling, the pole is a
-    // straight vertical CHAIN of triangular prisms base-to-base along Y
-    // (design.md → Snake_Street_Light). A prism advances a full 0.45m (its base
-    // edge), so ~18–20 prisms reach ~8–9m.
-    expect(LIGHT_POLE_CUBES).toBeGreaterThanOrEqual(18);
-    expect(LIGHT_POLE_CUBES).toBeLessThanOrEqual(20);
-    // The hook head is a short horizontal run: its inner prism sits on the pole
-    // top and the rest cantilevers out, forming a connected ⌐ cane head.
-    expect(LIGHT_HOOK_CUBES).toBe(2);
-    // ~19 prisms × 0.45m lands the pole height inside [8, 9]m.
-    expect(LIGHT_POLE_CUBES * 0.45).toBeGreaterThanOrEqual(8);
-    expect(LIGHT_POLE_CUBES * 0.45).toBeLessThanOrEqual(9);
-  });
-
-  it("stands ~8-9m tall with a horizontal arm reaching toward road center", () => {
+  it("exports piece counts matching the built snake", () => {
+    expect(LAMP_POLE_PIECES).toBeGreaterThan(0);
+    expect(LAMP_HOOK_PIECES).toBeGreaterThan(0);
     for (const side of ["left", "right"] as const) {
-      const light = buildSnakeStreetLight(side);
-
-      // Non-empty and correctly named.
-      expect(light.name).toBe("SnakeStreetLight");
-      expect(light.children.length).toBeGreaterThan(0);
-
-      const box = new THREE.Box3().setFromObject(light);
-      const size = new THREE.Vector3();
-      box.getSize(size);
-
-      // Vertical extent ≈ 8–9m, base at ground.
-      expect(size.y).toBeGreaterThanOrEqual(8);
-      expect(size.y).toBeLessThanOrEqual(9);
-      expect(box.min.y).toBeGreaterThanOrEqual(-1e-3);
-
-      // The pole is far taller than it is wide (a slender column with a short
-      // cantilever arm, not a bushy blob).
-      expect(size.y).toBeGreaterThan(size.x * 2);
-      expect(size.y).toBeGreaterThan(size.z * 2);
-
-      // The horizontal arm reaches toward road center: left-side lights extend
-      // toward +X, right-side lights toward −X.
-      if (side === "left") {
-        expect(box.max.x).toBeGreaterThan(0.5);
-      } else {
-        expect(box.min.x).toBeLessThan(-0.5);
-      }
+      const snake = findSnake(buildSnakeStreetLight(side))!;
+      expect((snake.userData.pieces as SnakePiece[]).length).toBe(
+        LAMP_POLE_PIECES + LAMP_HOOK_PIECES
+      );
+      expect(snake.userData.spec).toEqual(lampSpec());
     }
   });
 
-  it("FIX A: the hook is CONNECTED to the pole top (no floating gap)", () => {
-    // Regression guard for the previously floating hook. The street light is a
-    // wrapper → inner → [pole group, hook group]. Each group is an
-    // alternating-apex prism chain (many prism meshes). Build on the LEFT side
-    // so no mirroring rotation reorients the parts, then compute each group's
-    // world-space bounding box and confirm the hook rests flush on the pole top
-    // and its inner end touches the pole rather than floating in a gap.
-    const light = buildSnakeStreetLight("left");
-
-    // Collect the two prism-chain groups (pole + hook) that hold prism meshes.
-    const groups: THREE.Object3D[] = [];
-    light.traverse((o) => {
-      const hasMeshChild = o.children.some((c) => (c as THREE.Mesh).isMesh);
-      if (o.type === "Group" && hasMeshChild) groups.push(o);
-    });
-    expect(groups.length).toBe(2);
-
-    const boxes = groups.map((g) => new THREE.Box3().setFromObject(g));
-    // The taller box is the pole; the other is the hook.
-    const pole =
-      boxes[0].max.y - boxes[0].min.y >= boxes[1].max.y - boxes[1].min.y
-        ? boxes[0]
-        : boxes[1];
-    const hook = pole === boxes[0] ? boxes[1] : boxes[0];
-
-    // 1) No vertical gap: the hook's BOTTOM meets the pole's TOP (distance ~0).
-    const verticalGap = Math.abs(hook.min.y - pole.max.y);
-    expect(verticalGap).toBeLessThan(1e-6);
-
-    // 2) The inner end of the hook is adjacent to the pole (shared/overlapping
-    //    footprint in X) — NOT separated by a gap. The hook's inner face sits at
-    //    or inside the pole's X span, so the distance from the hook's inner edge
-    //    to the pole is ~0.
-    const innerGapX = Math.max(0, hook.min.x - pole.max.x);
-    expect(innerGapX).toBeLessThan(1e-6);
-    // The hook actually cantilevers outward past the pole (a real hook, not just
-    // a taller pole).
-    expect(hook.max.x).toBeGreaterThan(pole.max.x + 1e-6);
-
-    // 3) The Z footprints coincide (the hook sits squarely on the pole top).
-    expect(Math.abs(hook.min.z - pole.min.z)).toBeLessThan(1e-6);
-    expect(Math.abs(hook.max.z - pole.max.z)).toBeLessThan(1e-6);
+  it("stands 8-9m tall, grounded, with the hook reaching toward road center", () => {
+    for (const side of ["left", "right"] as const) {
+      const light = buildSnakeStreetLight(side);
+      expect(light.name).toBe("SnakeStreetLight");
+      const box = new THREE.Box3().setFromObject(light);
+      expect(box.min.y).toBeCloseTo(0, 3);
+      expect(box.max.y).toBeGreaterThanOrEqual(8);
+      expect(box.max.y).toBeLessThanOrEqual(9);
+      if (side === "left") {
+        expect(box.max.x).toBeGreaterThan(0.5);
+        expect(box.min.x).toBeGreaterThan(-0.3);
+      } else {
+        expect(box.min.x).toBeLessThan(-0.5);
+        expect(box.max.x).toBeLessThan(0.3);
+      }
+    }
   });
 
   it("renders every pole material in grayscale (visible dark/light seam)", () => {
@@ -243,11 +202,19 @@ describe("Fountain uses the ball config at a realistic scale", () => {
     const fountain = buildSnakeFountain();
     expect(fountain.name).toBe("SnakeFountain");
 
-    const size = sizeOf(fountain);
-    // Sensible fountain footprint/height (~1.3–1.8m tall, ≤ ~1.6m wide).
-    expect(size.y).toBeGreaterThan(1);
-    expect(size.y).toBeLessThanOrEqual(2);
-    expect(size.x).toBeLessThanOrEqual(1.8);
+    const globe = findSnake(fountain)!;
+    expect(globe).toBeDefined();
+    const g = new THREE.Box3().setFromObject(globe).getSize(new THREE.Vector3());
+    for (const d of [g.x, g.y, g.z]) {
+      expect(d).toBeGreaterThanOrEqual(0.9);
+      expect(d).toBeLessThanOrEqual(1.5);
+    }
+    // Pedestal present (a plain box mesh).
+    let pedestal = false;
+    fountain.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh && (o as THREE.Mesh).geometry.type === "BoxGeometry") pedestal = true;
+    });
+    expect(pedestal).toBe(true);
 
     // Four water streams present (transparent basic material).
     let streams = 0;
@@ -258,7 +225,10 @@ describe("Fountain uses the ball config at a realistic scale", () => {
           ? mesh.material
           : [mesh.material];
         for (const m of mats) {
-          if ((m as THREE.Material).transparent) streams++;
+          if ((m as THREE.Material).transparent) {
+            expect((m as THREE.Material).opacity).toBeCloseTo(0.4, 5);
+            streams++;
+          }
         }
       }
     });

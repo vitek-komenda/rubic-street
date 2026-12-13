@@ -371,10 +371,10 @@ Faces by vertex index: rectangular `P0 P1 P2 P3`; left square `P0 P4 P5 P3`; rig
 
 **The straight neighbour.** At Joint_Turn 0 the next piece shares the right square face of the previous piece. In the owner's labels: `P6 = P4`, `P7 = P5`, `P11 = P1`, `P10 = P2`, `P8 = [A·√2 + A/√2, 0, A/√2]`, `P9 = [A·√2 + A/√2, A, A/√2]`. Its right angle sits on the shared edge `P1–P2` and its rectangular face is `P4 P8 P9 P5`, so consecutive pieces form an alternating up/down triangle zigzag.
 
-**Placement rule (derived, verified by test against the table above).** Let `C = [3·A·√2/4, A/2, A·√2/4]` be the center of the right square face and `n = [1, 0, 1]/√2` its outward normal. The straight neighbour is the canonical piece rotated 180° about the axis through `C` parallel to Y. A Joint_Turn of `q` quarter turns then rotates that piece (and everything after it) about `n` through `C` by `q·90°`. In matrix form, with `T_0 = identity`:
+**Placement rule (derived, verified by test against the table above).** The joint face alternates with piece parity, because after the 180° flip the face shared with the previous piece is the new piece's own right face, so its free face is its left face. Even pieces use the right square face (indices 1,4,5,2): center `C = [3·A·√2/4, A/2, A·√2/4]`, outward normal `n = [1, 0, 1]/√2`. Odd pieces use the left square face (indices 0,4,5,3): center `C' = [A·√2/4, A/2, A·√2/4]`, outward normal `n' = [-1, 0, 1]/√2`. The straight neighbour is the piece rotated 180° about the axis through that face center parallel to Y. A Joint_Turn of `q` quarter turns then rotates that piece (and everything after it) right-handed about the outward normal through the face center by `q·90°`. In matrix form, with `T_0 = identity`, `(C_k, n_k) = (C, n)` for even `k` and `(C', n')` for odd `k`:
 
 ```
-T_{k+1} = T_k · Rot(n, C, q_k · 90°) · Rot(Y-axis through C, 180°)
+T_{k+1} = T_k · Rot(n_k, C_k, q_k · 90°) · Rot(Y-axis through C_k, 180°)
 vertices of piece k = T_k applied to P0..P5
 ```
 
@@ -417,7 +417,7 @@ export function tryTurnJoint(
 
 **Derived facts the tests must confirm.**
 - A straight run of `n` pieces spans `(n + 1)·A/√2` along its axis (X) and is a flat strip A thick (Y) and A/√2 tall (Z). With `A = 0.45m`, 26 pieces span about 8.6m.
-- On an otherwise straight run, a joint with `q = 2` redirects every later piece's run axis by 90° (X becomes Z). This is the bend used for the lamp hook and the L-shaped bench.
+- On an otherwise straight run, a joint with `q = 2` redirects every later piece's run axis by 90° from X to Z (to -Z when the joint index is even, +Z when odd). `q = 1` and `q = 3` tilt the run to `(0.5, ∓0.707, ±0.5)`-type diagonals (45° out of the X axis, not axis-aligned). This is the bend used for the lamp hook and the L-shaped bench.
 
 **Snake_Geometry_Adapter.** `src/lib/SnakeGeometry.ts` is the only snake module that imports `three`. It takes `SnakePiece[]` from the engine and builds flat-shaded `BufferGeometry` (5 faces per piece: 2 triangles, 2 squares, 1 rectangle), merged into two meshes (one per color index) with grayscale `MeshLambertMaterial`s. It exports `SNAKE_MODULE = 0.45` and the helpers furniture builders need (create a Group from a spec, align a run axis to a world axis, rest the object on y = 0). The old `buildPrismColumn`, `buildSnakeChain` and `buildSnakeSegment` builders are removed.
 

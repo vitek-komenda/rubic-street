@@ -3,7 +3,468 @@
     "6.6 Write property test for bay smoothness and markings": {
       "status": "passed",
       "lastRunTimestamp": 1788202999399
+    },
+    "1.4 Write property test for joint face continuity": {
+      "status": "passed",
+      "lastRunTimestamp": 1797178395968
+    },
+    "1.5 Write property test for joint turn round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1797178405472
+    },
+    "1.7 Write property test for color alternation": {
+      "status": "passed",
+      "lastRunTimestamp": 1797178488922
+    },
+    "1.8 Write property test for the JSON round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1797178504490
+    },
+    "2.5 Write property test for rejected turns": {
+      "status": "passed",
+      "lastRunTimestamp": 1797178599059
+    },
+    "1.6 Write property test for rigid motion of later pieces": {
+      "status": "passed",
+      "lastRunTimestamp": 1797179043585
     }
   },
-  "executionHistory": {}
+  "executionHistory": {
+    "1.1 Create `src/lib/SnakeEngine.ts` with types, canonical piece, face table and `buildSnake`": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913107
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177919526
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177982677
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178143253
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178253900
+      }
+    ],
+    "1.2 Write example tests for the engine geometry in `src/lib/__tests__/SnakeEngine.test.ts`": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913189
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177986112
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178254887
+      }
+    ],
+    "2.1 Implement `findCollisions` in `SnakeEngine.ts`": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913262
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177986399
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178255311
+      }
+    ],
+    "2.2 Implement `isValidSnake` and `tryTurnJoint`": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913372
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178259793
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178309988
+      }
+    ],
+    "2.3 Write edge-case tests for collision handling": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913436
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178331662
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178452098
+      }
+    ],
+    "3. Checkpoint — Snake_Engine verified": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913500
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178999024
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179062669
+      }
+    ],
+    "4.1 Rewrite `src/lib/SnakeGeometry.ts` as the adapter": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913568
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178332664
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178449153
+      }
+    ],
+    "4.2 Update `src/lib/__tests__/SnakeGeometry.test.ts` for the adapter": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913656
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178549850
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178993604
+      }
+    ],
+    "5.1 Create `src/lib/SnakeSearch.ts`, a pure search helper that imports only the engine": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913716
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178460783
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178544952
+      }
+    ],
+    "5.2 Derive and record sequences in `src/lib/SnakeConfigs.ts`": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913771
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178550751
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178994321
+      }
+    ],
+    "5.3 Write configuration tests in `src/lib/__tests__/SnakeConfigs.test.ts`": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913835
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178998112
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179063658
+      }
+    ],
+    "6.1 Rebuild benches, street light and fountain in `src/lib/StreetFurniture.ts`": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913936
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179068343
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179232146
+      }
+    ],
+    "6.2 Update `StreetFurniture.test.ts` and any SceneBuilder or ThreeSceneManager test that references removed builders or constants": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177913992
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179233634
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179302800
+      }
+    ],
+    "7. Final checkpoint — run the full suite and the static build": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797177914057
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179304298
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179376917
+      }
+    ],
+    "1. Build the standalone Snake_Engine": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178254967
+      }
+    ],
+    "1.3 Write property test for piece congruence": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178314765
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178333246
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178452808
+      }
+    ],
+    "1.4 Write property test for joint face continuity": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178315272
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178340883
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178451151
+      }
+    ],
+    "1.5 Write property test for joint turn round trip": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178316765
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178341466
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178450186
+      }
+    ],
+    "1.6 Write property test for rigid motion of later pieces": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178317276
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178457052
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179064440
+      }
+    ],
+    "1.7 Write property test for color alternation": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178318263
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178458036
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178541767
+      }
+    ],
+    "1.8 Write property test for the JSON round trip": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178319264
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178459033
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178544256
+      }
+    ],
+    "2.4 Write property test for collision symmetry and contact tolerance": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178320280
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178460103
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178542757
+      }
+    ],
+    "2.5 Write property test for rejected turns": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178321268
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178548836
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178992614
+      }
+    ],
+    "6.3 Write grayscale invariant test for all snake materials": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178321800
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179234023
+      },
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179303599
+      }
+    ],
+    "2. Add final-pose collision detection and safe joint turns": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178452183
+      }
+    ],
+    "4. Replace the Three.js snake geometry with an engine adapter": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797178993685
+      }
+    ],
+    "5. Find and record the furniture joint sequences": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179063742
+      }
+    ],
+    "6. Rewire street furniture to the engine": [
+      {
+        "executionId": "46951538-5175-45c5-9092-a31943421e93",
+        "chatSessionId": "74df30ad-a8fe-4eef-853d-76ad8dcda1f2",
+        "timestamp": 1797179302872
+      }
+    ]
+  }
 }
